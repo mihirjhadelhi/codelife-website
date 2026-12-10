@@ -68,7 +68,7 @@ async function loadBlogPostDetail() {
         `;
 
         // Update page title
-        document.title = `${post.title} - CodeLife Technologies Blog`;
+        document.title = `${post.title} | Codelife Blog`;
     } catch (error) {
         console.error('Error loading blog post:', error);
         blogPostContainer.innerHTML = '<div class="empty-state">Error loading blog post. Please try again later.</div>';

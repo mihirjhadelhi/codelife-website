@@ -3,536 +3,310 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CodeLife Technologies - IT Services & Consultancy</title>
-    <link rel="stylesheet" href="styles.css">
+    <title>Codelife | Technology That Moves Business Forward</title>
+    <meta name="description" content="Codelife helps businesses simplify operations through AI transformation, intelligent automation, custom software, cloud integration and business intelligence.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="images/hero-ai-team.webp">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="container">
-            <div class="nav-wrapper">
-                <div class="logo">
-                    <span class="logo-text">CodeLife Technologies</span>
-                </div>
+    <!-- Icon sprite -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+            <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+            <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+            <symbol id="i-unlink" viewBox="0 0 24 24"><path d="m18.84 12.25 1.72-1.71a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="m5.17 11.75-1.71 1.71a5 5 0 0 0 7.07 7.07l1.71-1.71"/><path d="M8 2v3M2 8h3M16 19v3M19 16h3"/></symbol>
+            <symbol id="i-trend-down" viewBox="0 0 24 24"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></symbol>
+            <symbol id="i-trend-up" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol>
+            <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></symbol>
+            <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4M5 17v4M3 19h4"/></symbol>
+            <symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+            <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+            <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></symbol>
+            <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 16v-4M12 16V8M16 16v-6M20 16V5"/></symbol>
+            <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+            <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></symbol>
+            <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+            <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+            <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+            <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/><path d="M3.5 12h4l2-3 3 6 2-3h6"/></symbol>
+            <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20"/></symbol>
+            <symbol id="i-factory" viewBox="0 0 24 24"><path d="M2 20V9l6 4V9l6 4V4h6v16z"/><path d="M7 17h1M12 17h1M17 17h1"/></symbol>
+            <symbol id="i-grad" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+            <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/><path d="M3 9h18"/></symbol>
+            <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></symbol>
+            <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+            <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+            <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></symbol>
+        </defs>
+    </svg>
+
+    <!-- Header -->
+    <header class="navbar">
+        <div class="container nav-wrapper">
+            <a class="logo" href="#home" aria-label="Codelife home"><span class="logo-mark"></span><span class="logo-text">CODELIFE</span></a>
+            <nav aria-label="Main">
                 <ul class="nav-menu" id="navMenu">
-                    <li><a href="index.html" class="nav-link">Home</a></li>
-                    <li><a href="index.html#services" class="nav-link">Services</a></li>
-                    <li><a href="index.html#about" class="nav-link">About</a></li>
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#solutions" class="nav-link">Solutions</a></li>
+                    <li><a href="#industries" class="nav-link">Industries</a></li>
+                    <li><a href="#process" class="nav-link">How We Work</a></li>
+                    <li><a href="#about" class="nav-link">About Us</a></li>
                     <li><a href="blog.html" class="nav-link">Blog</a></li>
-                    <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+                    <li class="nav-menu-cta"><a href="#contact" class="btn btn-primary">Book Free Consultation</a></li>
                 </ul>
-                <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-            </div>
+            </nav>
+            <a class="btn btn-primary nav-cta" href="#contact">Book Free Consultation <svg class="icon arrow"><use href="#i-arrow"/></svg></a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-controls="navMenu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
         </div>
-    </nav>
+    </header>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-background">
-            <div class="hero-overlay"></div>
-        </div>
-        <div class="container">
-            <div class="hero-content">
-                <h1 class="hero-title">We are Codelife, delivering intelligent solutions.</h1>
-                <p class="hero-subtitle">Built to keep you ahead—always.</p>
-                <div class="hero-buttons">
-                    <a href="#services" class="btn btn-primary">Our Services</a>
-                    <a href="#contact" class="btn btn-secondary">Get Started</a>
+    <main id="home" class="home-main">
+        <!-- Hero -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-media">
+                <img class="hero-image" src="images/hero-ai-team.webp" width="1754" height="612"
+                     alt="Business team exploring AI transformation, automation, custom software, cloud integration and analytics">
+            </div>
+            <div class="hero-cta">
+                <h1 id="hero-title">More time focusing on growth,<br><span class="gradient-text">instead of managing its complexities.</span></h1>
+                <a class="btn btn-primary" href="#contact" data-subject="Free consultation request">Book Your Free Consultation <svg class="icon arrow"><use href="#i-arrow"/></svg></a>
+                <p class="hero-tagline">Discover what's possible. Understand the opportunity. Plan your transformation.</p>
+            </div>
+        </section>
+
+        <!-- Business challenge -->
+        <section class="challenge" aria-label="The business challenge">
+            <div class="container challenge-inner reveal">
+                <h2 class="challenge-title">The business<br>challenge</h2>
+                <div class="pain"><svg class="icon"><use href="#i-clock"/></svg><b>Too much time on manual tasks?</b></div>
+                <div class="pain"><svg class="icon"><use href="#i-unlink"/></svg><b>Disconnected systems and data?</b></div>
+                <div class="pain"><svg class="icon"><use href="#i-trend-down"/></svg><b>Slower business growth?</b></div>
+                <div class="pain"><svg class="icon"><use href="#i-cash"/></svg><b>Rising operational costs?</b></div>
+            </div>
+        </section>
+
+        <!-- Solutions -->
+        <section class="section solutions" id="solutions">
+            <div class="container">
+                <div class="section-head reveal">
+                    <div class="eyebrow">What we do</div>
+                    <h2>Technology built around your business</h2>
+                    <p>Practical, AI-driven solutions to simplify operations, connect your systems and help your business move forward.</p>
+                </div>
+                <div class="cards">
+                    <article class="card reveal">
+                        <div class="card-icon"><svg class="icon"><use href="#i-sparkles"/></svg></div>
+                        <h3>AI Transformation</h3>
+                        <p>Identify where AI can create value and put the right solutions into practice.</p>
+                        <a class="card-link" href="#contact" data-subject="AI Transformation">Explore AI solutions <svg class="icon arrow"><use href="#i-arrow"/></svg></a>
+                    </article>
+                    <article class="card reveal">
+                        <div class="card-icon"><svg class="icon"><use href="#i-cog"/></svg></div>
+                        <h3>Business Automation</h3>
+                        <p>Streamline repetitive processes, workflows, follow-ups and reporting.</p>
+                        <a class="card-link" href="#contact" data-subject="Business Automation">Explore automation <svg class="icon arrow"><use href="#i-arrow"/></svg></a>
+                    </article>
+                    <article class="card reveal">
+                        <div class="card-icon"><svg class="icon"><use href="#i-code"/></svg></div>
+                        <h3>Custom Software</h3>
+                        <p>Build applications and digital tools designed around your business needs.</p>
+                        <a class="card-link" href="#contact" data-subject="Custom Software">Explore software <svg class="icon arrow"><use href="#i-arrow"/></svg></a>
+                    </article>
+                    <article class="card reveal">
+                        <div class="card-icon"><svg class="icon"><use href="#i-cloud"/></svg></div>
+                        <h3>Cloud &amp; Integration</h3>
+                        <p>Connect platforms, applications and data so your systems work together.</p>
+                        <a class="card-link" href="#contact" data-subject="Cloud & Integration">Explore integration <svg class="icon arrow"><use href="#i-arrow"/></svg></a>
+                    </article>
+                    <article class="card reveal">
+                        <div class="card-icon"><svg class="icon"><use href="#i-chart"/></svg></div>
+                        <h3>Data &amp; Analytics</h3>
+                        <p>Turn business data into clearer reporting and more informed decisions.</p>
+                        <a class="card-link" href="#contact" data-subject="Data & Analytics">Explore analytics <svg class="icon arrow"><use href="#i-arrow"/></svg></a>
+                    </article>
                 </div>
             </div>
-        </div>
-        <div class="scroll-indicator">
-            <div class="mouse"></div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Services Section -->
-    <section id="services" class="services">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Our Services</h2>
-                <p class="section-subtitle">Comprehensive IT solutions and COE in India setup services tailored for international companies</p>
-            </div>
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-                        </svg>
-                    </div>
-                    <h3 class="service-title">AI Consultancy</h3>
-                    <p class="service-description">Leverage artificial intelligence to drive innovation, automate processes, and gain competitive advantages. Our AI experts help you implement machine learning, natural language processing, and intelligent automation solutions.</p>
-                    <ul class="service-features">
-                        <li>Machine Learning Implementation</li>
-                        <li>AI Strategy & Roadmap</li>
-                        <li>Natural Language Processing</li>
-                        <li>Intelligent Automation</li>
+        <!-- About / outcomes -->
+        <section class="section outcomes" id="about">
+            <div class="container outcome-grid">
+                <div class="outcome-copy reveal">
+                    <div class="eyebrow">Business-first technology</div>
+                    <h2>We don't start with technology. We start with your business.</h2>
+                    <p>Every business has different goals, constraints and ways of working. We take time to understand what needs to improve, identify the right opportunities and shape a practical technology roadmap.</p>
+                    <ul class="checks">
+                        <li><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span><span>Understand your business goals and operational challenges.</span></li>
+                        <li><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span><span>Identify the processes where technology can make a difference.</span></li>
+                        <li><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span><span>Recommend solutions that are useful, scalable and fit for purpose.</span></li>
+                        <li><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span><span>Support implementation and continuous improvement.</span></li>
                     </ul>
                 </div>
-
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-                            <polyline points="9 22 9 12 15 12 15 22"/>
-                        </svg>
+                <div class="visual-panel reveal" role="img" aria-label="Illustrative business performance dashboard trending upward">
+                    <div class="dashboard">
+                        <div class="dash-top"><span>Business performance</span><span><svg class="icon"><use href="#i-trend-up"/></svg>Overview</span></div>
+                        <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                        <div class="dash-foot"><span>Connected operations</span><span>Actionable insights</span></div>
                     </div>
-                    <h3 class="service-title">Cloud Consultancy</h3>
-                    <p class="service-description">Optimize your infrastructure with cloud solutions. We provide expert guidance on cloud migration, architecture design, and cloud-native development to scale your business efficiently.</p>
-                    <ul class="service-features">
-                        <li>Cloud Migration & Strategy</li>
-                        <li>Multi-Cloud Solutions</li>
-                        <li>Cloud Architecture Design</li>
-                        <li>DevOps & CI/CD</li>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process -->
+        <section class="section process" id="process">
+            <div class="container">
+                <div class="section-head reveal">
+                    <div class="eyebrow">A clear path forward</div>
+                    <h2>How we work</h2>
+                    <p>A collaborative approach that moves from understanding the problem to delivering a solution.</p>
+                </div>
+                <ol class="steps">
+                    <li class="step reveal"><div class="step-icon"><svg class="icon"><use href="#i-search"/></svg></div><span class="step-num">STEP 01</span><h3>Discover</h3><p>Understand your goals, workflows, challenges and opportunities.</p></li>
+                    <li class="step reveal"><div class="step-icon"><svg class="icon"><use href="#i-layout"/></svg></div><span class="step-num">STEP 02</span><h3>Design</h3><p>Shape a practical solution and roadmap aligned with your business.</p></li>
+                    <li class="step reveal"><div class="step-icon"><svg class="icon"><use href="#i-rocket"/></svg></div><span class="step-num">STEP 03</span><h3>Implement</h3><p>Build, integrate and introduce the solution with care.</p></li>
+                    <li class="step reveal"><div class="step-icon"><svg class="icon"><use href="#i-trend-up"/></svg></div><span class="step-num">STEP 04</span><h3>Optimise</h3><p>Review performance, refine workflows and support what comes next.</p></li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Industries -->
+        <section class="section industries" id="industries">
+            <div class="container">
+                <div class="section-head reveal">
+                    <div class="eyebrow">Who we work with</div>
+                    <h2>Technology for businesses moving forward</h2>
+                    <p>We work with teams at different stages of growth, tailoring the approach to their operating needs.</p>
+                </div>
+                <ul class="industry-grid">
+                    <li class="industry reveal"><svg class="icon"><use href="#i-zap"/></svg>Startups &amp; New Ventures</li>
+                    <li class="industry reveal"><svg class="icon"><use href="#i-bag"/></svg>Retail &amp; E-commerce</li>
+                    <li class="industry reveal"><svg class="icon"><use href="#i-heart"/></svg>Healthcare</li>
+                    <li class="industry reveal"><svg class="icon"><use href="#i-briefcase"/></svg>Professional Services</li>
+                    <li class="industry reveal"><svg class="icon"><use href="#i-factory"/></svg>Manufacturing</li>
+                    <li class="industry reveal"><svg class="icon"><use href="#i-grad"/></svg>Education</li>
+                    <li class="industry reveal"><svg class="icon"><use href="#i-store"/></svg>Growing SMEs</li>
+                    <li class="industry reveal"><svg class="icon"><use href="#i-building"/></svg>Enterprise Teams</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Why Codelife -->
+        <section class="section why">
+            <div class="container why-grid">
+                <div class="reveal">
+                    <div class="eyebrow">Why Codelife</div>
+                    <h2>Practical thinking. Thoughtful technology. Real business focus.</h2>
+                    <ul class="why-list">
+                        <li><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span><span>Business-first recommendations, not technology for its own sake.</span></li>
+                        <li><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span><span>Solutions shaped around your existing workflows and priorities.</span></li>
+                        <li><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span><span>Joined-up thinking across AI, automation and software engineering.</span></li>
+                        <li><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span><span>A focus on clarity, usability and long-term value.</span></li>
                     </ul>
                 </div>
+                <div class="proof-box reveal">
+                    <h3>Start with a business conversation</h3>
+                    <p>Bring us a process that takes too long, a system that doesn't connect, or an idea you want to bring to life. We'll help you explore the options and decide on a sensible next step.</p>
+                    <a class="btn btn-primary" href="#contact" data-subject="Free consultation request">Talk to us <svg class="icon arrow"><use href="#i-arrow"/></svg></a>
+                </div>
+            </div>
+        </section>
 
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
-                        </svg>
-                    </div>
-                    <h3 class="service-title">Product Engineering Consultancy</h3>
-                    <p class="service-description">Build world-class products from concept to launch. Our engineering consultants help you design, develop, and deploy scalable software products that meet market demands.</p>
-                    <ul class="service-features">
-                        <li>Product Strategy & Design</li>
-                        <li>Full-Stack Development</li>
-                        <li>Agile & Scrum Methodology</li>
-                        <li>Quality Assurance & Testing</li>
+        <!-- Contact -->
+        <section class="contact" id="contact">
+            <div class="container">
+                <div class="contact-head reveal">
+                    <h2>Let's make your business work smarter.</h2>
+                    <p>Book a complimentary consultation to explore where AI, automation and technology could make a difference.</p>
+                </div>
+                <div class="contact-content">
+                    <ul class="contact-info">
+                        <li class="contact-item reveal">
+                            <span class="contact-icon"><svg class="icon"><use href="#i-mail"/></svg></span>
+                            <div><h3>Email</h3><a href="mailto:contact@codelife.biz">contact@codelife.biz</a></div>
+                        </li>
+                        <li class="contact-item reveal">
+                            <span class="contact-icon"><svg class="icon"><use href="#i-phone"/></svg></span>
+                            <div><h3>Phone</h3><a href="tel:+919899458880">+91 98994 58880</a></div>
+                        </li>
+                        <li class="contact-item reveal">
+                            <span class="contact-icon"><svg class="icon"><use href="#i-pin"/></svg></span>
+                            <div><h3>Office</h3><p>F12 D242, 1st Floor, Sector 78<br>Noida, India</p></div>
+                        </li>
                     </ul>
-                </div>
 
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-                            <line x1="12" y1="22.08" x2="12" y2="12"/>
-                        </svg>
-                    </div>
-                    <h3 class="service-title">Integration Consulting</h3>
-                    <p class="service-description">Seamlessly connect your systems and applications. We specialize in API development, system integration, and creating unified platforms that streamline your operations.</p>
-                    <ul class="service-features">
-                        <li>API Development & Management</li>
-                        <li>System Integration</li>
-                        <li>Microservices Architecture</li>
-                        <li>Data Integration Solutions</li>
-                    </ul>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                            <circle cx="9" cy="7" r="4"/>
-                            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
-                        </svg>
-                    </div>
-                    <h3 class="service-title">IT Resource on Hire</h3>
-                    <p class="service-description">Access top-tier IT talent when you need it. We provide skilled professionals for short-term projects, long-term engagements, or specialized expertise to augment your team.</p>
-                    <ul class="service-features">
-                        <li>Dedicated Development Teams</li>
-                        <li>Expert Consultants</li>
-                        <li>Flexible Engagement Models</li>
-                        <li>Rapid Team Scaling</li>
-                    </ul>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="12" cy="12" r="10"/>
-                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-                            <path d="M2 12h20"/>
-                        </svg>
-                    </div>
-                    <h3 class="service-title">COE in India Setup & International Expansion</h3>
-                    <p class="service-description">Navigate COE in India market entry and international expansion with confidence. We provide comprehensive setup services, regulatory compliance guidance, and strategic consulting for companies establishing operations in India and beyond.</p>
-                    <ul class="service-features">
-                        <li>COE in India Company Registration & Setup</li>
-                        <li>Regulatory Compliance & Licensing</li>
-                        <li>International Business Strategy</li>
-                        <li>Cross-Border IT Infrastructure</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Industries Section -->
-    <section id="industries" class="industries">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Industries We Serve</h2>
-                <p class="section-subtitle">Empowering businesses across diverse sectors with cutting-edge IT solutions</p>
-            </div>
-            <div class="industries-grid">
-                <div class="industry-item">
-                    <div class="industry-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-                        </svg>
-                    </div>
-                    <h3 class="industry-name">Technology</h3>
-                </div>
-                <div class="industry-item">
-                    <div class="industry-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
-                            <polyline points="17 21 17 13 7 13 7 21"/>
-                            <polyline points="7 3 7 8 15 8"/>
-                        </svg>
-                    </div>
-                    <h3 class="industry-name">Finance & Banking</h3>
-                </div>
-                <div class="industry-item">
-                    <div class="industry-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M20 7h-4M4 7h4m12 0v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7m12 0V5a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v2"/>
-                            <rect x="2" y="7" width="20" height="12" rx="2"/>
-                        </svg>
-                    </div>
-                    <h3 class="industry-name">Healthcare</h3>
-                </div>
-                <div class="industry-item">
-                    <div class="industry-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                            <circle cx="12" cy="10" r="3"/>
-                        </svg>
-                    </div>
-                    <h3 class="industry-name">Retail & E-commerce</h3>
-                </div>
-                <div class="industry-item">
-                    <div class="industry-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-                            <line x1="12" y1="22.08" x2="12" y2="12"/>
-                        </svg>
-                    </div>
-                    <h3 class="industry-name">Manufacturing</h3>
-                </div>
-                <div class="industry-item">
-                    <div class="industry-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-                        </svg>
-                    </div>
-                    <h3 class="industry-name">Education</h3>
-                </div>
-                <div class="industry-item">
-                    <div class="industry-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                            <circle cx="12" cy="10" r="3"/>
-                        </svg>
-                    </div>
-                    <h3 class="industry-name">Telecommunications</h3>
-                </div>
-                <div class="industry-item">
-                    <div class="industry-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
-                            <polyline points="17 21 17 13 7 13 7 21"/>
-                            <polyline points="7 3 7 8 15 8"/>
-                        </svg>
-                    </div>
-                    <h3 class="industry-name">Energy & Utilities</h3>
-                </div>
-                <div class="industry-item">
-                    <div class="industry-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-                            <polyline points="9 22 9 12 15 12 15 22"/>
-                        </svg>
-                    </div>
-                    <h3 class="industry-name">Public Sector</h3>
-                </div>
-                <div class="industry-item">
-                    <div class="industry-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                            <circle cx="9" cy="7" r="4"/>
-                            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
-                        </svg>
-                    </div>
-                    <h3 class="industry-name">NGO</h3>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Technologies Section -->
-    <section id="technologies" class="technologies">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Technologies We Work On</h2>
-                <p class="section-subtitle">Leveraging the latest technologies to deliver innovative solutions</p>
-            </div>
-            <div class="technologies-grid">
-                <div class="tech-item">
-                    <div class="tech-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-                        </svg>
-                    </div>
-                    <h3 class="tech-name">Cloud Computing</h3>
-                    <p class="tech-description">AWS, Azure, GCP</p>
-                </div>
-                <div class="tech-item">
-                    <div class="tech-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-                        </svg>
-                    </div>
-                    <h3 class="tech-name">Artificial Intelligence</h3>
-                    <p class="tech-description">Machine Learning, NLP, Deep Learning</p>
-                </div>
-                <div class="tech-item">
-                    <div class="tech-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-                            <line x1="12" y1="22.08" x2="12" y2="12"/>
-                        </svg>
-                    </div>
-                    <h3 class="tech-name">DevOps</h3>
-                    <p class="tech-description">Docker, Kubernetes, CI/CD</p>
-                </div>
-                <div class="tech-item">
-                    <div class="tech-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
-                        </svg>
-                    </div>
-                    <h3 class="tech-name">Data Analytics</h3>
-                    <p class="tech-description">Big Data, Data Science, BI</p>
-                </div>
-                <div class="tech-item">
-                    <div class="tech-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-                        </svg>
-                    </div>
-                    <h3 class="tech-name">Blockchain</h3>
-                    <p class="tech-description">Smart Contracts, DApps</p>
-                </div>
-                <div class="tech-item">
-                    <div class="tech-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-                            <line x1="12" y1="22.08" x2="12" y2="12"/>
-                        </svg>
-                    </div>
-                    <h3 class="tech-name">IoT</h3>
-                    <p class="tech-description">Internet of Things, Edge Computing</p>
-                </div>
-                <div class="tech-item">
-                    <div class="tech-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-                        </svg>
-                    </div>
-                    <h3 class="tech-name">Cybersecurity</h3>
-                    <p class="tech-description">Security Solutions, Threat Detection</p>
-                </div>
-                <div class="tech-item">
-                    <div class="tech-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
-                        </svg>
-                    </div>
-                    <h3 class="tech-name">Mobile Development</h3>
-                    <p class="tech-description">iOS, Android, React Native</p>
-                </div>
-                <div class="tech-item">
-                    <div class="tech-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-                            <line x1="12" y1="22.08" x2="12" y2="12"/>
-                        </svg>
-                    </div>
-                    <h3 class="tech-name">Web Development</h3>
-                    <p class="tech-description">React, Angular, Node.js</p>
-                </div>
-                <div class="tech-item">
-                    <div class="tech-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-                        </svg>
-                    </div>
-                    <h3 class="tech-name">Microservices</h3>
-                    <p class="tech-description">API Development, Service Mesh</p>
-                </div>
-                <div class="tech-item">
-                    <div class="tech-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
-                        </svg>
-                    </div>
-                    <h3 class="tech-name">Automation</h3>
-                    <p class="tech-description">RPA, Process Automation</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <div class="about-content">
-                <div class="about-text">
-                    <h2 class="section-title">About Us</h2>
-                    <p class="about-description">
-                        CodeLife Technologies is a leading IT consultancy firm specializing in COE in India setup and serving international companies. We help businesses navigate the complex world of technology across borders, providing expert guidance for establishing operations in India and beyond.
-                    </p>
-                    <p class="about-description">
-                        With deep expertise in COE in India market requirements and international business practices, we deliver innovative solutions that drive growth and transformation. Our comprehensive approach combines technical expertise with regional knowledge, ensuring compliance, seamless integration, and measurable results for companies expanding globally.
-                    </p>
-                    <div class="stats">
-                        <div class="stat-item">
-                            <div class="stat-number">500+</div>
-                            <div class="stat-label">Projects Delivered</div>
+                    <form class="contact-form reveal" id="contactForm" novalidate>
+                        <div id="formMessage" class="form-message" role="status" aria-live="polite" style="display: none;"></div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Your name</label>
+                                <input type="text" id="name" name="name" autocomplete="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Work email</label>
+                                <input type="email" id="email" name="email" autocomplete="email" required>
+                            </div>
                         </div>
-                        <div class="stat-item">
-                            <div class="stat-number">200+</div>
-                            <div class="stat-label">Happy Clients</div>
+                        <div class="form-group">
+                            <label for="subject">What can we help with?</label>
+                            <input type="text" id="subject" name="subject" placeholder="e.g. Automating our order follow-ups" required>
                         </div>
-                        <div class="stat-item">
-                            <div class="stat-number">50+</div>
-                            <div class="stat-label">Expert Consultants</div>
+                        <div class="form-group">
+                            <label for="message">Tell us a little more</label>
+                            <textarea id="message" name="message" rows="5" placeholder="Your goals, the process or system involved, and any timelines." required></textarea>
                         </div>
-                        <div class="stat-item">
-                            <div class="stat-number">10+</div>
-                            <div class="stat-label">Years Experience</div>
-                        </div>
-                    </div>
+                        <button type="submit" class="btn btn-primary" id="submitBtn">Book Your Free Consultation</button>
+                        <p class="form-note">We usually reply within one business day. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+                    </form>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Get In Touch</h2>
-                <p class="section-subtitle">Ready to transform your business? Let's discuss your project</p>
-            </div>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                                <circle cx="12" cy="10" r="3"/>
-                            </svg>
-                        </div>
-                        <h3>Address</h3>
-                        <p>F12 D242, 1st Floor<br>Sector 78<br>Noida, India</p>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-                            </svg>
-                        </div>
-                        <h3>Phone</h3>
-                        <p>+91 9899458880</p>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                                <polyline points="22,6 12,13 2,6"/>
-                            </svg>
-                        </div>
-                        <h3>Email</h3>
-                        <p>contact@codelife.biz</p>
-                    </div>
-                </div>
-                <form class="contact-form" id="contactForm">
-                    <div id="formMessage" class="form-message" style="display: none;"></div>
-                    <div class="form-group">
-                        <input type="text" id="name" name="name" placeholder="Your Name" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="email" id="email" name="email" placeholder="Your Email" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="text" id="subject" name="subject" placeholder="Subject" required>
-                    </div>
-                    <div class="form-group">
-                        <textarea id="message" name="message" rows="6" placeholder="Your Message" required></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary" id="submitBtn">Send Message</button>
-                </form>
-            </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
-                <div class="footer-section">
-                    <h3 class="footer-title">CodeLife Technologies</h3>
-                    <p class="footer-description">Transforming COE in India and international businesses through innovative IT solutions, expert consultancy services, and comprehensive COE in India setup assistance.</p>
+                <div>
+                    <a class="logo" href="#home"><span class="logo-mark"></span><span class="logo-text">CODELIFE</span></a>
+                    <p class="footer-description">Technology that moves business forward.</p>
                 </div>
-                <div class="footer-section">
-                    <h4 class="footer-heading">Services</h4>
+                <div>
+                    <h4 class="footer-heading">Solutions</h4>
                     <ul class="footer-links">
-                        <li><a href="#services">AI Consultancy</a></li>
-                        <li><a href="#services">Cloud Consultancy</a></li>
-                        <li><a href="#services">Product Engineering</a></li>
-                        <li><a href="#services">Integration Consulting</a></li>
-                        <li><a href="#services">IT Resource on Hire</a></li>
-                        <li><a href="#services">COE in India Setup & Expansion</a></li>
+                        <li><a href="#solutions">AI Transformation</a></li>
+                        <li><a href="#solutions">Business Automation</a></li>
+                        <li><a href="#solutions">Custom Software</a></li>
+                        <li><a href="#solutions">Cloud &amp; Integration</a></li>
+                        <li><a href="#solutions">Data &amp; Analytics</a></li>
                     </ul>
                 </div>
-                <div class="footer-section">
+                <div>
                     <h4 class="footer-heading">Company</h4>
                     <ul class="footer-links">
                         <li><a href="#about">About Us</a></li>
-                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#process">How We Work</a></li>
+                        <li><a href="#industries">Industries</a></li>
                         <li><a href="blog.html">Blog</a></li>
-                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
                     </ul>
                 </div>
-                <div class="footer-section">
-                    <h4 class="footer-heading">Connect</h4>
-                    <div class="social-links">
-                        <a href="#" class="social-link" aria-label="LinkedIn">
-                            <svg viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                            </svg>
-                        </a>
-                        <a href="#" class="social-link" aria-label="Twitter">
-                            <svg viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>
-                            </svg>
-                        </a>
-                        <a href="#" class="social-link" aria-label="GitHub">
-                            <svg viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                            </svg>
-                        </a>
-                    </div>
+                <div>
+                    <h4 class="footer-heading">Contact</h4>
+                    <ul class="footer-links">
+                        <li><a href="mailto:contact@codelife.biz">contact@codelife.biz</a></li>
+                        <li><a href="tel:+919899458880">+91 98994 58880</a></li>
+                        <li>Sector 78, Noida, India</li>
+                    </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2024 CodeLife Technologies. All rights reserved. | <a href="privacy-policy.html">Privacy Policy</a></p>
+                <p>&copy; 2026 Codelife Technologies Private Limited. All rights reserved.</p>
+                <p><a href="privacy-policy.html">Privacy Policy</a></p>
             </div>
         </div>
     </footer>
@@ -540,4 +314,3 @@
     <script src="script.js"></script>
 </body>
 </html>
-
