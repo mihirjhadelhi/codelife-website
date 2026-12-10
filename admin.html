@@ -3,36 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin - Blog Management - CodeLife Technologies</title>
+    <title>Admin – Blog Management | Codelife</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="blog.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&display=swap" rel="stylesheet">
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="navbar">
-        <div class="container">
-            <div class="nav-wrapper">
-                <div class="logo">
-                    <a href="index.html" style="text-decoration: none;">
-                        <span class="logo-text">CodeLife Technologies</span>
-                    </a>
-                </div>
+    <header class="navbar">
+        <div class="container nav-wrapper">
+            <a class="logo" href="index.html" aria-label="Codelife home"><span class="logo-mark"></span><span class="logo-text">CODELIFE</span></a>
+            <nav aria-label="Main">
                 <ul class="nav-menu" id="navMenu">
                     <li><a href="index.html" class="nav-link">Home</a></li>
                     <li><a href="blog.html" class="nav-link">Blog</a></li>
-                    <li><a href="admin.html" class="nav-link">Admin</a></li>
+                    <li><a href="admin.html" class="nav-link active" aria-current="page">Admin</a></li>
+                    <li class="nav-menu-cta"><a href="index.html#contact" class="btn btn-primary">Book Free Consultation</a></li>
                 </ul>
-                <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-            </div>
+            </nav>
+            <a class="btn btn-primary nav-cta" href="index.html#contact">Book Free Consultation <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-controls="navMenu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
         </div>
-    </nav>
+    </header>
 
     <!-- Login Modal -->
     <div id="loginModal" class="login-modal">

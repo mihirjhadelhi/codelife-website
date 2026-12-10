@@ -1,277 +1,182 @@
-// Mobile Navigation Toggle
+// Shared site script: used by index, blog, blog-detail, privacy-policy and admin.
+
+// ---------- Mobile navigation ----------
 const navToggle = document.getElementById('navToggle');
 const navMenu = document.getElementById('navMenu');
 
+const closeMenu = () => {
+    if (!navToggle || !navMenu) return;
+    navMenu.classList.remove('active');
+    navToggle.classList.remove('active');
+    navToggle.setAttribute('aria-expanded', 'false');
+};
+
 if (navToggle && navMenu) {
     navToggle.addEventListener('click', () => {
-        navMenu.classList.toggle('active');
-        navToggle.classList.toggle('active');
+        const open = navMenu.classList.toggle('active');
+        navToggle.classList.toggle('active', open);
+        navToggle.setAttribute('aria-expanded', String(open));
     });
 
-    // Close menu when clicking on a link
-    const navLinks = document.querySelectorAll('.nav-link');
-    navLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            navMenu.classList.remove('active');
-            navToggle.classList.remove('active');
-        });
+    navMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMenu();
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!navMenu.contains(e.target) && !navToggle.contains(e.target)) closeMenu();
     });
 }
 
-// Navbar scroll effect
+// ---------- Header shadow on scroll ----------
 const navbar = document.querySelector('.navbar');
-let lastScroll = 0;
+const onScrollHeader = () => {
+    if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 10);
+};
+window.addEventListener('scroll', onScrollHeader, { passive: true });
+onScrollHeader();
 
-window.addEventListener('scroll', () => {
-    const currentScroll = window.pageYOffset;
-    
-    if (currentScroll > 100) {
-        navbar.classList.add('scrolled');
-    } else {
-        navbar.classList.remove('scrolled');
-    }
-    
-    lastScroll = currentScroll;
-});
-
-// Smooth scrolling for anchor links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        
-        if (target) {
-            const offsetTop = target.offsetTop - 80; // Account for fixed navbar
-            window.scrollTo({
-                top: offsetTop,
-                behavior: 'smooth'
-            });
+// ---------- Pre-fill the contact subject from CTA links ----------
+const subjectInput = document.getElementById('subject');
+document.querySelectorAll('a[data-subject]').forEach(link => {
+    link.addEventListener('click', () => {
+        if (!subjectInput) return;
+        if (!subjectInput.value || subjectInput.dataset.prefilled === 'true') {
+            subjectInput.value = link.dataset.subject;
+            subjectInput.dataset.prefilled = 'true';
         }
     });
 });
+if (subjectInput) {
+    subjectInput.addEventListener('input', () => { subjectInput.dataset.prefilled = 'false'; });
+}
 
-// Contact Form Handling
+// ---------- Contact form ----------
 const contactForm = document.getElementById('contactForm');
-const API_BASE_URL = 'http://localhost:3000/api';
+// Same origin when served by server.js; fall back to the local server when opened as a file.
+const API_BASE_URL = window.location.protocol.startsWith('http') ? '/api' : 'http://localhost:3000/api';
+
+const showFormMessage = (el, type, title, text) => {
+    el.className = `form-message ${type}`;
+    el.replaceChildren();
+
+    const icon = document.createElement('div');
+    icon.className = 'message-icon';
+    icon.textContent = type === 'success' ? '✓' : '!';
+
+    const content = document.createElement('div');
+    content.className = 'message-content';
+    const h3 = document.createElement('h3');
+    h3.textContent = title;
+    const p = document.createElement('p');
+    p.textContent = text;
+    content.append(h3, p);
+
+    el.append(icon, content);
+    el.style.display = 'flex';
+    el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+};
 
 if (contactForm) {
     contactForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        
+
         const submitButton = document.getElementById('submitBtn');
         const formMessage = document.getElementById('formMessage');
+
+        if (!contactForm.checkValidity()) {
+            const firstInvalid = contactForm.querySelector(':invalid');
+            showFormMessage(formMessage, 'error', 'A few details are missing',
+                'Please fill in every field and use a valid email address.');
+            if (firstInvalid) firstInvalid.focus();
+            return;
+        }
+
         const originalText = submitButton.textContent;
-        
-        // Get form values
         const formData = {
-            name: document.getElementById('name').value,
-            email: document.getElementById('email').value,
-            subject: document.getElementById('subject').value,
-            message: document.getElementById('message').value
+            name: document.getElementById('name').value.trim(),
+            email: document.getElementById('email').value.trim(),
+            subject: document.getElementById('subject').value.trim(),
+            message: document.getElementById('message').value.trim()
         };
-        
-        // Disable button and show loading state
+
         submitButton.disabled = true;
         submitButton.textContent = 'Sending...';
         formMessage.style.display = 'none';
-        
+
         try {
-            // Send form data to backend
             const response = await fetch(`${API_BASE_URL}/contact`, {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(formData)
             });
-            
-            // Check if response is JSON
-            const contentType = response.headers.get('content-type');
-            let data;
-            
-            if (contentType && contentType.includes('application/json')) {
-                data = await response.json();
-            } else {
-                // If not JSON, get text response
-                const text = await response.text();
-                console.error('Non-JSON response:', text);
-                throw new Error('Server returned an unexpected response. Please check if the backend server is running.');
+
+            const contentType = response.headers.get('content-type') || '';
+            if (!contentType.includes('application/json')) {
+                throw new Error('The server returned an unexpected response.');
             }
-            
-            if (response.ok) {
-                // Show success message
-                formMessage.className = 'form-message success';
-                formMessage.innerHTML = `
-                    <div class="message-icon">✓</div>
-                    <div class="message-content">
-                        <h3>Thank You for Reaching Out!</h3>
-                        <p>We've received your message and will get back to you soon. Our team typically responds within 24 hours.</p>
-                    </div>
-                `;
-                formMessage.style.display = 'block';
-                
-                // Reset form
-                contactForm.reset();
-                
-                // Scroll to message
-                formMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                
-                // Reset button
-                submitButton.textContent = originalText;
-                submitButton.disabled = false;
-            } else {
-                throw new Error(data.message || data.error || 'Failed to send message');
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || data.error || 'Failed to send message.');
             }
+
+            showFormMessage(formMessage, 'success', 'Thank you for reaching out!',
+                "We've received your message and will get back to you within one business day.");
+            contactForm.reset();
+            if (subjectInput) subjectInput.dataset.prefilled = 'false';
         } catch (error) {
             console.error('Error sending message:', error);
-            
-            // Determine error message
-            let errorMessage = 'Unable to send your message. ';
-            
-            if (error.message.includes('fetch') || error.message.includes('NetworkError') || error.message.includes('Failed to fetch')) {
-                errorMessage += 'Please make sure the backend server is running on http://localhost:3000';
-            } else if (error.message.includes('Unexpected token')) {
-                errorMessage += 'Server returned an invalid response. Please check if the backend server is running correctly.';
-            } else {
-                errorMessage += error.message || 'Please try again or contact us directly at contact@codelife.biz';
-            }
-            
-            // Show error message
-            formMessage.className = 'form-message error';
-            formMessage.innerHTML = `
-                <div class="message-icon">✗</div>
-                <div class="message-content">
-                    <h3>Oops! Something went wrong</h3>
-                    <p>${errorMessage}</p>
-                </div>
-            `;
-            formMessage.style.display = 'block';
-            
-            // Reset button
+            const network = /fetch|NetworkError/i.test(error.message);
+            showFormMessage(formMessage, 'error', 'Something went wrong',
+                (network ? 'We could not reach the server. ' : `${error.message} `) +
+                'Please try again, or email us at contact@codelife.biz.');
+        } finally {
             submitButton.textContent = originalText;
             submitButton.disabled = false;
         }
     });
 }
 
-// Intersection Observer for fade-in animations
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-};
+// ---------- Scroll reveal ----------
+const revealEls = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window && revealEls.length) {
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-        }
+    // Stagger items that share a parent (cards, steps, industries)
+    revealEls.forEach(el => {
+        const siblings = Array.from(el.parentElement.children).filter(c => c.classList.contains('reveal'));
+        const index = siblings.indexOf(el);
+        if (siblings.length > 2 && index > 0) el.style.transitionDelay = `${Math.min(index, 7) * 70}ms`;
+        revealObserver.observe(el);
     });
-}, observerOptions);
-
-// Observe service cards
-document.querySelectorAll('.service-card').forEach(card => {
-    card.style.opacity = '0';
-    card.style.transform = 'translateY(30px)';
-    card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-    observer.observe(card);
-});
-
-// Observe contact items
-document.querySelectorAll('.contact-item').forEach(item => {
-    item.style.opacity = '0';
-    item.style.transform = 'translateX(-30px)';
-    item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-    observer.observe(item);
-});
-
-// Observe stat items
-document.querySelectorAll('.stat-item').forEach(item => {
-    item.style.opacity = '0';
-    item.style.transform = 'translateY(20px)';
-    item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-    observer.observe(item);
-});
-
-// Add animation delay to service cards
-document.querySelectorAll('.service-card').forEach((card, index) => {
-    card.style.transitionDelay = `${index * 0.1}s`;
-});
-
-// Counter animation for stats
-const animateCounter = (element, target, duration = 2000) => {
-    let start = 0;
-    const increment = target / (duration / 16);
-    
-    const updateCounter = () => {
-        start += increment;
-        if (start < target) {
-            element.textContent = Math.floor(start) + '+';
-            requestAnimationFrame(updateCounter);
-        } else {
-            element.textContent = target + '+';
-        }
-    };
-    
-    updateCounter();
-};
-
-// Observe stats and animate when visible
-const statsObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting && !entry.target.classList.contains('animated')) {
-            entry.target.classList.add('animated');
-            const statNumber = entry.target.querySelector('.stat-number');
-            const target = parseInt(statNumber.textContent);
-            animateCounter(statNumber, target);
-        }
-    });
-}, { threshold: 0.5 });
-
-document.querySelectorAll('.stat-item').forEach(item => {
-    statsObserver.observe(item);
-});
-
-// Add active state to navigation links based on scroll position
-const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav-link');
-
-window.addEventListener('scroll', () => {
-    let current = '';
-    
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        if (window.pageYOffset >= sectionTop - 100) {
-            current = section.getAttribute('id');
-        }
-    });
-    
-    navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${current}`) {
-            link.classList.add('active');
-        }
-    });
-});
-
-// Add parallax effect to hero section
-window.addEventListener('scroll', () => {
-    const scrolled = window.pageYOffset;
-    const hero = document.querySelector('.hero');
-    if (hero && scrolled < window.innerHeight) {
-        hero.style.transform = `translateY(${scrolled * 0.5}px)`;
-    }
-});
-
-// Prevent form submission on Enter key in textarea (allow Shift+Enter for new line)
-const messageTextarea = document.getElementById('message');
-if (messageTextarea) {
-    messageTextarea.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' && !e.shiftKey) {
-            // Allow default behavior (new line) but don't submit
-            // Form will only submit on button click
-        }
-    });
+} else {
+    revealEls.forEach(el => el.classList.add('is-visible'));
 }
 
+// ---------- Active nav link while scrolling (home page) ----------
+const sections = document.querySelectorAll('main section[id], main[id]');
+const sectionLinks = document.querySelectorAll('.nav-link[href^="#"]');
+
+if (sections.length && sectionLinks.length) {
+    const setActive = () => {
+        const offset = (navbar ? navbar.offsetHeight : 0) + 120;
+        let current = 'home';
+        sections.forEach(section => {
+            if (section.id !== 'home' && window.scrollY >= section.offsetTop - offset) current = section.id;
+        });
+        sectionLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+        });
+    };
+    window.addEventListener('scroll', setActive, { passive: true });
+    setActive();
+}
