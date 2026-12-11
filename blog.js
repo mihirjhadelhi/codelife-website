@@ -1,5 +1,7 @@
 // Blog API Base URL
-const API_BASE_URL = 'http://localhost:3000/api';
+// Same origin when served by server.js; local server when opened as a file.
+// (Named differently from script.js's API_BASE_URL: both load on the same page.)
+const BLOG_API_URL = window.location.protocol.startsWith('http') ? '/api' : 'http://localhost:3000/api';
 
 // Load blog posts
 async function loadBlogPosts() {
@@ -7,7 +9,7 @@ async function loadBlogPosts() {
     if (!blogPostsContainer) return;
 
     try {
-        const response = await fetch(`${API_BASE_URL}/posts`);
+        const response = await fetch(`${BLOG_API_URL}/posts`);
         if (!response.ok) throw new Error('Failed to load blog posts');
         
         const posts = await response.json();
@@ -51,7 +53,7 @@ async function loadBlogPostDetail() {
     }
 
     try {
-        const response = await fetch(`${API_BASE_URL}/posts/${postId}`);
+        const response = await fetch(`${BLOG_API_URL}/posts/${postId}`);
         if (!response.ok) throw new Error('Failed to load blog post');
         
         const post = await response.json();

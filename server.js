@@ -5,27 +5,38 @@ const fs = require('fs').promises;
 const path = require('path');
 const nodemailer = require('nodemailer');
 
+// Load settings from .env (not in git). See .env.example for the names.
+try {
+    process.loadEnvFile(path.join(__dirname, '.env'));
+} catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+    console.warn('No .env file found: using environment variables only. See .env.example.');
+}
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 const DATA_DIR = path.join(__dirname, 'data');
 const POSTS_FILE = path.join(DATA_DIR, 'posts.json');
 
-// Admin credentials (Change these in production!)
+// Admin credentials come only from the environment. Without ADMIN_PASSWORD,
+// admin login is disabled rather than falling back to a guessable default.
 const ADMIN_USERNAME = process.env.ADMIN_USERNAME || 'admin';
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin123';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
+if (!ADMIN_PASSWORD) {
+    console.warn('ADMIN_PASSWORD is not set: admin login is disabled.');
+}
 
 // Simple token storage (in production, use JWT or proper session management)
 const activeTokens = new Set();
 
-// Email configuration
-// Configure these in environment variables or update directly
+// Email configuration: set SMTP_USER and SMTP_PASS in .env (never in code)
 const EMAIL_CONFIG = {
     host: process.env.SMTP_HOST || 'smtp.gmail.com',
-    port: process.env.SMTP_PORT || 587,
+    port: Number(process.env.SMTP_PORT) || 587,
     secure: false, // true for 465, false for other ports
     auth: {
-        user: process.env.SMTP_USER || 'mihirjha.hbti@gmail.com',
-        pass: process.env.SMTP_PASS || 'bhlepelpdeswezke'  // App password without spaces
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS
     }
 };
 
@@ -43,7 +54,7 @@ const transporter = nodemailer.createTransport({
 transporter.verify(function (error, success) {
     if (error) {
         console.log('Email transporter error:', error);
-        console.log('Note: Email functionality may not work. Configure SMTP settings in server.js or environment variables.');
+        console.log('Note: Email functionality may not work. Set SMTP_USER and SMTP_PASS in .env.');
     } else {
         console.log('Email server is ready to send messages');
     }
@@ -64,8 +75,32 @@ async function ensureDataDirectory() {
         } catch {
             await fs.writeFile(POSTS_FILE, JSON.stringify([], null, 2));
         }
+        await seedPosts();
     } catch (error) {
         console.error('Error setting up data directory:', error);
+    }
+}
+
+// Add the starter posts from content/blog-posts.json (kept in git) to the
+// posts file (not in git). Posts are matched by id, so this never creates
+// duplicates and never overwrites a post that was edited in the admin page.
+// A starter post deleted in the admin page comes back on the next restart;
+// remove it from content/blog-posts.json to delete it for good.
+const SEED_POSTS_FILE = path.join(__dirname, 'content', 'blog-posts.json');
+
+async function seedPosts() {
+    let seed;
+    try {
+        seed = JSON.parse(await fs.readFile(SEED_POSTS_FILE, 'utf8'));
+    } catch {
+        return; // no starter posts
+    }
+    const posts = await readPosts();
+    const existing = new Set(posts.map(p => p.id));
+    const missing = seed.filter(p => !existing.has(p.id));
+    if (missing.length) {
+        await writePosts(posts.concat(missing));
+        console.log(`Added ${missing.length} starter blog post(s)`);
     }
 }
 
@@ -128,7 +163,7 @@ app.post('/api/auth/login', async (req, res) => {
             return res.status(400).json({ error: 'Missing credentials', message: 'Username and password are required' });
         }
 
-        if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
+        if (ADMIN_PASSWORD && username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
             const token = generateToken();
             activeTokens.add(token);
             
