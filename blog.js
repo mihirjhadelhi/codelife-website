@@ -3,16 +3,42 @@
 // (Named differently from script.js's API_BASE_URL: both load on the same page.)
 const BLOG_API_URL = window.location.protocol.startsWith('http') ? '/api' : 'http://localhost:3000/api';
 
+// Fetch JSON, treating error pages (HTML) as failures.
+async function fetchJson(url) {
+    const response = await fetch(url);
+    const type = response.headers.get('content-type') || '';
+    if (!response.ok || !type.includes('json')) throw new Error(`Request failed: ${url}`);
+    return response.json();
+}
+
+// Posts come from the API when server.js is running. When the site is served
+// as plain files (no API), fall back to the starter posts kept in git.
+async function getAllPosts() {
+    try {
+        return await fetchJson(`${BLOG_API_URL}/posts`);
+    } catch (apiError) {
+        const posts = await fetchJson('content/blog-posts.json');
+        return posts.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    }
+}
+
+async function getPost(postId) {
+    try {
+        return await fetchJson(`${BLOG_API_URL}/posts/${encodeURIComponent(postId)}`);
+    } catch (apiError) {
+        const post = (await getAllPosts()).find(p => p.id === postId);
+        if (!post) throw new Error('Post not found');
+        return post;
+    }
+}
+
 // Load blog posts
 async function loadBlogPosts() {
     const blogPostsContainer = document.getElementById('blogPosts');
     if (!blogPostsContainer) return;
 
     try {
-        const response = await fetch(`${BLOG_API_URL}/posts`);
-        if (!response.ok) throw new Error('Failed to load blog posts');
-        
-        const posts = await response.json();
+        const posts = await getAllPosts();
         
         if (posts.length === 0) {
             blogPostsContainer.innerHTML = '<div class="empty-state">No blog posts yet. Check back soon!</div>';
@@ -53,10 +79,7 @@ async function loadBlogPostDetail() {
     }
 
     try {
-        const response = await fetch(`${BLOG_API_URL}/posts/${postId}`);
-        if (!response.ok) throw new Error('Failed to load blog post');
-        
-        const post = await response.json();
+        const post = await getPost(postId);
         
         blogPostContainer.innerHTML = `
             ${post.imageUrl ? `<img src="${post.imageUrl}" alt="${post.title}" class="blog-detail-image">` : '<div class="blog-detail-image"></div>'}
