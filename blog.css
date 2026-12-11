@@ -469,3 +469,51 @@
 }
 
 
+
+/* Rich article content (posts written in HTML) */
+.blog-detail-content h2 {
+    margin: 2.2rem 0 0.8rem;
+    font-size: 1.55rem;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--text-dark);
+    white-space: normal;
+}
+
+.blog-detail-content h3 {
+    margin: 1.6rem 0 0.5rem;
+    font-size: 1.2rem;
+    color: var(--text-dark);
+    white-space: normal;
+}
+
+.blog-detail-content p {
+    margin: 0 0 1.1rem;
+    white-space: normal;
+}
+
+.blog-detail-content ul,
+.blog-detail-content ol {
+    margin: 0 0 1.3rem 1.4rem;
+    white-space: normal;
+}
+
+.blog-detail-content li {
+    margin-bottom: 0.55rem;
+    padding-left: 0.2rem;
+}
+
+.blog-detail-content li::marker {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.blog-detail-content a {
+    color: var(--primary-color);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.blog-detail-content strong {
+    color: var(--text-dark);
+}

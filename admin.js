@@ -1,5 +1,7 @@
 // Admin API Base URL
-const API_BASE_URL = 'http://localhost:3000/api';
+// Same origin when served by server.js; local server when opened as a file.
+// (Named differently from script.js's API_BASE_URL: both load on the same page.)
+const ADMIN_API_URL = window.location.protocol.startsWith('http') ? '/api' : 'http://localhost:3000/api';
 
 // Authentication
 const AUTH_TOKEN_KEY = 'admin_auth_token';
@@ -20,7 +22,7 @@ async function checkAuthentication() {
 
     // Verify token with server
     try {
-        const response = await fetch(`${API_BASE_URL}/auth/verify`, {
+        const response = await fetch(`${ADMIN_API_URL}/auth/verify`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -65,7 +67,7 @@ if (loginForm) {
         const errorDiv = document.getElementById('loginError');
 
         try {
-            const response = await fetch(`${API_BASE_URL}/auth/login`, {
+            const response = await fetch(`${ADMIN_API_URL}/auth/login`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -146,7 +148,7 @@ if (blogForm) {
                 return;
             }
 
-            const response = await fetch(`${API_BASE_URL}/posts`, {
+            const response = await fetch(`${ADMIN_API_URL}/posts`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -193,7 +195,7 @@ async function loadAdminPosts() {
             headers['Authorization'] = `Bearer ${token}`;
         }
 
-        const response = await fetch(`${API_BASE_URL}/posts`, {
+        const response = await fetch(`${ADMIN_API_URL}/posts`, {
             headers: headers
         });
         if (!response.ok) throw new Error('Failed to load posts');
@@ -237,7 +239,7 @@ async function deletePost(postId) {
             return;
         }
 
-        const response = await fetch(`${API_BASE_URL}/posts/${postId}`, {
+        const response = await fetch(`${ADMIN_API_URL}/posts/${postId}`, {
             method: 'DELETE',
             headers: {
                 'Authorization': `Bearer ${token}`

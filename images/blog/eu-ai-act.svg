@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1a39"/><stop offset=".6" stop-color="#3b1a8b"/><stop offset="1" stop-color="#7c4dd4"/></linearGradient>
+<radialGradient id="r" cx=".75" cy=".2" r=".6"><stop offset="0" stop-color="#cbdcff" stop-opacity=".45"/><stop offset="1" stop-color="#cbdcff" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="630" fill="url(#g)"/><rect width="1200" height="630" fill="url(#r)"/>
+<g fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"><ellipse cx="300" cy="520" rx="420" ry="140" transform="rotate(-18 300 520)"/><ellipse cx="300" cy="520" rx="470" ry="170" transform="rotate(-18 300 520)"/></g>
+<text x="90" y="120" font-family="Inter,Segoe UI,Arial" font-size="26" font-weight="800" letter-spacing="6" fill="#fff" fill-opacity=".85">AI REGULATION</text>
+<rect x="90" y="140" width="64" height="5" rx="2.5" fill="#fff" fill-opacity=".85"/>
+<g fill="none" stroke="#fff" stroke-width="3" opacity=".9"><path d="M850 140l150 55v110c0 95-65 160-150 190-85-30-150-95-150-190V195z"/><polyline points="785 320 835 370 925 270" stroke-width="6"/></g><g fill="#ffd54a"><circle cx="1065" cy="315" r="7"/><circle cx="1036" cy="423" r="7"/><circle cx="957" cy="501" r="7"/><circle cx="850" cy="530" r="7"/><circle cx="742" cy="501" r="7"/><circle cx="664" cy="422" r="7"/><circle cx="635" cy="315" r="7"/><circle cx="664" cy="207" r="7"/><circle cx="743" cy="129" r="7"/><circle cx="850" cy="100" r="7"/><circle cx="958" cy="129" r="7"/><circle cx="1036" cy="208" r="7"/></g>
+</svg>
