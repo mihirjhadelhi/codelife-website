@@ -185,20 +185,19 @@ img {
 .logo {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    font-weight: 900;
-    font-size: 1.45rem;
-    letter-spacing: -0.035em;
-    color: var(--navy);
+    flex: none;
 }
 
-.logo-mark {
-    width: 28px;
-    height: 28px;
-    border-radius: 10px 4px 10px 4px;
-    background: linear-gradient(145deg, #2878ff, #8d35e7);
-    transform: skew(-15deg);
-    box-shadow: 0 7px 18px rgba(107, 84, 229, 0.27);
+.logo-img {
+    display: block;
+    height: 42px;
+    width: auto;
+}
+
+.footer .logo-img {
+    height: 66px;
+    max-width: 100%;
+    object-fit: contain;
 }
 
 .nav-menu {
@@ -1023,10 +1022,6 @@ img {
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.footer .logo {
-    color: var(--white);
-}
-
 .footer-description {
     margin-top: 12px;
     max-width: 300px;
@@ -1258,6 +1253,8 @@ img {
 
 @media (max-width: 640px) {
     .container { width: min(100% - 30px, 1180px); }
+    .logo-img { height: 34px; }
+    .footer .logo-img { height: 58px; }
     .section { padding: 56px 0; }
 
     .hero-image {
