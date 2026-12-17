@@ -131,7 +131,7 @@ if (contactForm) {
             const network = /fetch|NetworkError/i.test(error.message);
             showFormMessage(formMessage, 'error', 'Something went wrong',
                 (network ? 'We could not reach the server. ' : `${error.message} `) +
-                'Please try again, or email us at contact@codelife.biz.');
+                'Please try again, or email us at info@codelife.biz.');
         } finally {
             submitButton.textContent = originalText;
             submitButton.disabled = false;
