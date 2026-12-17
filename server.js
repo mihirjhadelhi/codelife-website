@@ -40,7 +40,7 @@ const EMAIL_CONFIG = {
     }
 };
 
-const RECIPIENT_EMAIL = process.env.RECIPIENT_EMAIL || 'contact@codelife.biz';
+const RECIPIENT_EMAIL = process.env.RECIPIENT_EMAIL || 'info@codelife.biz';
 
 // Create reusable transporter object using SMTP transport
 const transporter = nodemailer.createTransport({

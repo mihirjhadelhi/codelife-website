@@ -183,6 +183,8 @@ img {
 }
 
 .logo {
+    --logo-h: 54px;
+    position: relative;
     display: inline-flex;
     align-items: center;
     flex: none;
@@ -190,8 +192,26 @@ img {
 
 .logo-img {
     display: block;
-    height: 42px;
+    height: var(--logo-h);
     width: auto;
+}
+
+/* Punchline, set in the blank strip under the wordmark. Scales with --logo-h. */
+.logo-punch {
+    position: absolute;
+    left: 27.7%;
+    top: 78%;
+    font-size: calc(var(--logo-h) * 0.172);
+    line-height: 1;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    color: var(--navy);
+}
+
+.logo-punch b {
+    font-weight: inherit;
+    color: var(--purple);
 }
 
 .footer .logo-img {
@@ -203,7 +223,7 @@ img {
 .nav-menu {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: 20px;
     list-style: none;
 }
 
@@ -212,6 +232,7 @@ img {
     display: inline-flex;
     align-items: center;
     gap: 4px;
+    white-space: nowrap;
     color: #344766;
     font-size: 0.91rem;
     font-weight: 650;
@@ -333,6 +354,7 @@ img {
 
 .nav-toggle {
     display: none;
+    flex: none;
     flex-direction: column;
     justify-content: center;
     gap: 5px;
@@ -1370,7 +1392,7 @@ img {
 }
 
 /* Collapsed (hamburger) navigation */
-@media (max-width: 1140px) {
+@media (max-width: 1199px) {
     .nav-cta { display: none; }
     .nav-toggle { display: flex; }
 
@@ -1476,7 +1498,8 @@ img {
 
 @media (max-width: 640px) {
     .container { width: min(100% - 30px, 1180px); }
-    .logo-img { height: 34px; }
+    .logo { --logo-h: 44px; }
+    .nav-wrapper { gap: 12px; }
     .footer .logo-img { height: 58px; }
     .section { padding: 56px 0; }
 
