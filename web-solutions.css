@@ -29,11 +29,15 @@
 
 .ws-picker {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(12, 1fr);
     gap: 16px;
     margin-top: 52px;
     list-style: none;
 }
+
+/* 7 tiles: four across, then three wider */
+.ws-picker li { grid-column: span 3; }
+.ws-picker li:nth-child(n + 5) { grid-column: span 4; }
 
 .ws-picker a {
     display: flex;
@@ -407,9 +411,92 @@
 .v-list div:last-child { border: 0; padding-bottom: 0; }
 .v-list span { color: var(--muted); }
 
+/* Mobile apps */
+.v-mobile {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    overflow: hidden;
+    padding: 34px 20px 0;
+    background: linear-gradient(125deg, #14265a, #5a2fc0);
+}
+
+.v-phone {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 186px;
+    height: 340px;
+    padding: 24px 16px;
+    border: 6px solid #0a1230;
+    border-radius: 28px;
+    background: var(--white);
+}
+
+.v-phone:last-child { margin-top: 34px; }
+.v-phone > b { font-size: 1.05rem; }
+
+.v-next {
+    display: grid;
+    gap: 4px;
+    padding: 14px;
+    border-radius: 12px;
+    background: var(--purple-deep);
+    color: var(--white);
+}
+
+.v-next strong { font-size: 1rem; }
+.v-quick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.v-quick span {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    padding: 12px 4px;
+    border-radius: 10px;
+    background: #eaf1ff;
+    color: var(--navy);
+}
+
+.v-quick .icon { font-size: 1.3rem; }
+.v-phone ol { display: grid; gap: 14px; padding: 0; list-style: none; }
+.v-phone li { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+
+.v-phone li::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    border: 2px solid #b9c6e0;
+    border-radius: 50%;
+}
+
+.v-phone li.on { color: var(--navy); font-weight: 600; }
+.v-phone li.on::before { border-color: #1c9a60; background: #1c9a60; }
+.v-phone .ws-pill { text-align: center; }
+
+/* AI chatbot */
+.v-chat { display: grid; grid-template-rows: auto 1fr auto; }
+.v-chat-head { display: flex; align-items: center; gap: 10px; padding: 12px 20px; border-bottom: 1px solid var(--line); }
+.v-chat-head span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--purple-deep); color: var(--white); font-size: 1rem; }
+.v-chat-log { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 12px 20px; }
+.v-chat-log p { align-self: flex-start; max-width: 76%; margin: 0; padding: 9px 13px; border-radius: 14px 14px 14px 4px; background: #eaf1ff; color: var(--navy); line-height: 1.4; }
+.v-chat-log .me { align-self: flex-end; border-radius: 14px 14px 4px; background: var(--purple-deep); color: var(--white); }
+.v-chat-in { display: flex; justify-content: space-between; align-items: center; margin: 0 20px 16px; padding: 6px 6px 6px 16px; border: 1px solid #cbd6ec; border-radius: 999px; color: var(--muted); }
+
+/* AI avatar */
+.v-avatar { position: relative; overflow: hidden; background: linear-gradient(135deg, #bfe3ff, #d9c9ff); }
+.v-avatar svg { position: absolute; left: 50%; bottom: 0; height: 94%; transform: translateX(-50%); }
+.v-langs { position: absolute; top: 16px; left: 16px; display: grid; gap: 6px; }
+.v-langs span { padding: 5px 11px; border-radius: 8px; background: rgba(255, 255, 255, 0.75); color: var(--navy); font-weight: 600; }
+.v-langs .on { background: var(--navy); color: var(--white); }
+.v-avatar p { position: absolute; left: 50%; bottom: 18px; width: max-content; max-width: 88%; margin: 0; padding: 8px 16px; border-radius: 8px; background: rgba(10, 18, 48, 0.88); color: var(--white); font-size: 0.9rem; transform: translateX(-50%); }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
     .ws-picker { grid-template-columns: 1fr 1fr; }
+    .ws-picker li,
+    .ws-picker li:nth-child(n + 5) { grid-column: auto; }
+    .ws-picker li:last-child { grid-column: 1 / -1; }
     .ws-offer { padding: 64px 0; }
     .ws-offer-grid,
     .ws-offer.flip .ws-offer-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
@@ -427,6 +514,9 @@
     .v-site-hero strong { font-size: 1.15rem; }
     .v-item-img { height: 110px; font-size: 2.4rem; }
     .v-media-nav { gap: 10px; }
+    .v-chat { height: auto; min-height: 290px; }
+    .v-mobile { gap: 12px; padding: 28px 12px 0; }
+    .v-phone { width: 146px; padding: 18px 11px; }
     .v-lead { font-size: 0.85rem; padding: 12px; }
 }
 
