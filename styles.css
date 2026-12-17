@@ -183,10 +183,11 @@ img {
 }
 
 .logo {
-    --logo-h: 54px;
-    position: relative;
+    --logo-h: 44px;
     display: inline-flex;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
     flex: none;
 }
 
@@ -196,12 +197,9 @@ img {
     width: auto;
 }
 
-/* Punchline, set in the blank strip under the wordmark. Scales with --logo-h. */
+/* Punchline below the logo, sized to match its full width */
 .logo-punch {
-    position: absolute;
-    left: 27.7%;
-    top: 78%;
-    font-size: calc(var(--logo-h) * 0.172);
+    font-size: calc(var(--logo-h) * 0.236);
     line-height: 1;
     font-weight: 650;
     letter-spacing: -0.01em;
@@ -1498,7 +1496,7 @@ img {
 
 @media (max-width: 640px) {
     .container { width: min(100% - 30px, 1180px); }
-    .logo { --logo-h: 44px; }
+    .logo { --logo-h: 40px; }
     .nav-wrapper { gap: 12px; }
     .footer .logo-img { height: 58px; }
     .section { padding: 56px 0; }
