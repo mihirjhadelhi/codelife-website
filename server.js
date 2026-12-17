@@ -399,12 +399,10 @@ ${message}
         } catch (emailError) {
             console.error('Email sending error:', emailError);
             
-            // Still return success to user, but log the error
-            // In production, you might want to save to database as backup
-            res.json({ 
-                success: true, 
-                message: 'Thank you for your message. We will get back to you soon!',
-                note: 'Message received but email notification failed. Please contact us directly if urgent.'
+            // Tell the visitor, so the enquiry is not silently lost
+            res.status(502).json({
+                error: 'Email not sent',
+                message: 'We could not send your message.'
             });
         }
     } catch (error) {

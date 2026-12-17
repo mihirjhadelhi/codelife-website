@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Get Your Website, Portal or Online Store Built | Codelife</title>
-<meta name="description" content="Websites, application portals, e-commerce stores and media portals, designed and built by Codelife. Book a free consultation.">
+<title>Get Your Website, Portal, Store or App Built | Codelife</title>
+<meta name="description" content="Websites, application portals, e-commerce stores, media portals, mobile apps, AI chatbots and avatars, designed and built by Codelife. Book a free consultation.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Get your website, portal or online store built">
+<meta property="og:title" content="Get your website, portal, online store or app built">
 <meta property="og:description" content="Tell Codelife what you need. The first consultation is free.">
 <meta property="og:url" content="https://codelife.biz/get-started.html">
 <meta property="og:image" content="https://codelife.biz/images/hero-ai-team.webp">
@@ -18,7 +18,8 @@
 <!--
   Standalone campaign page. Does not use styles.css or script.js.
   Tailor the headline and form per campaign with ?service=
-    website | application-portal | ecommerce-store | media-portal
+    website | application-portal | ecommerce-store | media-portal | mobile-apps |
+    ai-chatbot | ai-avatar
   UTM parameters in the link are added to the enquiry email.
 -->
 <style>
@@ -80,6 +81,8 @@ input:focus, select:focus, textarea:focus { outline: 3px solid rgba(118, 45, 224
 .intro p { margin-top: 12px; font-size: 1.05rem; color: var(--muted); }
 .service-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px 40px; }
 .service { display: flex; flex-direction: column; }
+.service.wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.service.wide h3 { margin-top: 0; }
 .service h3 { margin: 26px 0 8px; font-size: 1.5rem; }
 .service ul { display: grid; gap: 8px; margin: 16px 0 22px; }
 .service li { display: flex; gap: 10px; align-items: center; }
@@ -385,6 +388,88 @@ footer a:hover { text-decoration: underline; }
 .v-list span { color: var(--muted); }
 
 
+/* Mobile apps */
+.v-mobile {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    overflow: hidden;
+    padding: 34px 20px 0;
+    background: linear-gradient(125deg, #14265a, #5a2fc0);
+}
+
+.v-phone {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 186px;
+    height: 340px;
+    padding: 24px 16px;
+    border: 6px solid #0a1230;
+    border-radius: 28px;
+    background: var(--white);
+}
+
+.v-phone:last-child { margin-top: 34px; }
+.v-phone > b { font-size: 1.05rem; }
+
+.v-next {
+    display: grid;
+    gap: 4px;
+    padding: 14px;
+    border-radius: 12px;
+    background: var(--purple-deep);
+    color: var(--white);
+}
+
+.v-next strong { font-size: 1rem; }
+.v-quick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.v-quick span {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    padding: 12px 4px;
+    border-radius: 10px;
+    background: #eaf1ff;
+    color: var(--navy);
+}
+
+.v-quick .icon { font-size: 1.3rem; }
+.v-phone ol { display: grid; gap: 14px; padding: 0; list-style: none; }
+.v-phone li { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+
+.v-phone li::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    border: 2px solid #b9c6e0;
+    border-radius: 50%;
+}
+
+.v-phone li.on { color: var(--navy); font-weight: 600; }
+.v-phone li.on::before { border-color: #1c9a60; background: #1c9a60; }
+.v-phone .ws-pill { text-align: center; }
+
+/* AI chatbot */
+.v-chat { display: grid; grid-template-rows: auto 1fr auto; }
+.v-chat-head { display: flex; align-items: center; gap: 10px; padding: 12px 20px; border-bottom: 1px solid var(--line); }
+.v-chat-head span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--purple-deep); color: var(--white); font-size: 1rem; }
+.v-chat-log { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 12px 20px; }
+.v-chat-log p { align-self: flex-start; max-width: 76%; margin: 0; padding: 9px 13px; border-radius: 14px 14px 14px 4px; background: #eaf1ff; color: var(--navy); line-height: 1.4; }
+.v-chat-log .me { align-self: flex-end; border-radius: 14px 14px 4px; background: var(--purple-deep); color: var(--white); }
+.v-chat-in { display: flex; justify-content: space-between; align-items: center; margin: 0 20px 16px; padding: 6px 6px 6px 16px; border: 1px solid #cbd6ec; border-radius: 999px; color: var(--muted); }
+
+/* AI avatar */
+.v-avatar { position: relative; overflow: hidden; background: linear-gradient(135deg, #bfe3ff, #d9c9ff); }
+.v-avatar svg { position: absolute; left: 50%; bottom: 0; height: 94%; transform: translateX(-50%); }
+.v-langs { position: absolute; top: 16px; left: 16px; display: grid; gap: 6px; }
+.v-langs span { padding: 5px 11px; border-radius: 8px; background: rgba(255, 255, 255, 0.75); color: var(--navy); font-weight: 600; }
+.v-langs .on { background: var(--navy); color: var(--white); }
+.v-avatar p { position: absolute; left: 50%; bottom: 18px; width: max-content; max-width: 88%; margin: 0; padding: 8px 16px; border-radius: 8px; background: rgba(10, 18, 48, 0.88); color: var(--white); font-size: 0.9rem; transform: translateX(-50%); }
+
+.service .v-avatar { height: 363px; }
+
 @media (max-width: 960px) {
     .hero-grid, .faq .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; }
     .hero-grid { padding-top: 24px; }
@@ -402,6 +487,7 @@ footer a:hover { text-decoration: underline; }
     .form { padding: 24px 18px; }
     .pair { grid-template-columns: 1fr; gap: 0; }
     .service-grid { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+    .service.wide { grid-template-columns: minmax(0, 1fr); gap: 26px; }
     .steps ol { grid-template-columns: 1fr; }
     .close .wrap { flex-direction: column; align-items: flex-start; }
     footer { padding-bottom: 96px; }
@@ -413,6 +499,9 @@ footer a:hover { text-decoration: underline; }
     .v-site-hero strong { font-size: 1.15rem; }
     .v-item-img { height: 110px; font-size: 2.4rem; }
     .v-media-nav { gap: 10px; }
+    .v-chat { height: auto; min-height: 290px; }
+    .v-mobile { gap: 12px; padding: 28px 12px 0; }
+    .v-phone { width: 146px; padding: 18px 11px; }
     .v-lead { font-size: 0.85rem; padding: 12px; }
     .dock { position: fixed; inset: auto 0 0; z-index: 5; display: grid; grid-template-columns: auto 1fr; gap: 10px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--white); border-top: 1px solid var(--line); transition: transform 0.2s ease, visibility 0.2s; }
     .dock.away { transform: translateY(100%); visibility: hidden; }
@@ -431,6 +520,8 @@ footer a:hover { text-decoration: underline; }
         <symbol id="i-play" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol>
         <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8 3 2 7l3 5 2-1v10h10V11l2 1 3-5-6-4a4 4 0 0 1-8 0z"/></symbol>
         <symbol id="i-watch" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 9v3l2 1M8.5 7 9 2h6l.5 5M8.5 17 9 22h6l.5-5"/></symbol>
+        <symbol id="i-mobile" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+        <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3.5A8 8 0 1 1 21 12z"/><path d="M9 12h.01M13 12h.01M17 12h.01"/></symbol>
         <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
 </defs></svg>
 
@@ -441,7 +532,7 @@ footer a:hover { text-decoration: underline; }
     </header>
     <main class="wrap hero-grid">
         <div>
-            <h1 id="headline">Get your website, portal or online store built properly</h1>
+            <h1 id="headline">Get your website, portal, store or app built properly</h1>
             <p class="lead" id="lead">Tell us what your business needs. We plan it, design it, build it and help you run it.</p>
             <ul class="points">
                 <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Free first consultation</li>
@@ -461,6 +552,9 @@ footer a:hover { text-decoration: underline; }
                         <option value="application-portal">Application Portal</option>
                         <option value="ecommerce-store">E-commerce</option>
                         <option value="media-portal">Media Portal</option>
+                        <option value="mobile-apps">Mobile Apps</option>
+                        <option value="ai-chatbot">AI Chatbot</option>
+                        <option value="ai-avatar">AI Avatar</option>
                         <option value="not-sure">Not sure yet</option>
                     </select></div>
                 <div class="pair">
@@ -520,6 +614,36 @@ footer a:hover { text-decoration: underline; }
                 <ul><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Draft, review and schedule</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Articles, video and podcasts</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Sections, search and ad slots</li></ul>
                 <a class="more" href="#enquiry" data-service="media-portal">Get a media portal quote <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </article>
+            <article class="service wide">
+                <div class="ws-screen" aria-hidden="true">
+                    <div class="ws-view v-mobile"><div class="v-phone"><b>Good morning</b><div class="v-next"><span>Next booking</span><strong>Today, 4:30</strong></div><div class="v-quick"><span><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>Orders</span><span><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Support</span></div><span class="ws-line"></span><span class="ws-line"></span></div><div class="v-phone"><b>Order status</b><ol><li class="on">Confirmed</li><li class="on">Packed</li><li class="on">On the way</li><li>Delivered</li></ol><span class="ws-pill">Track order</span></div></div>
+                </div>
+                <div>
+                    <h3>Mobile Apps</h3>
+                    <p>Android and iPhone apps for customers who come back often, or teams on the move.</p>
+                    <ul><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Android and iPhone from one project</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Notifications, location and payments</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Google Play and App Store submission</li></ul>
+                    <a class="more" href="#enquiry" data-service="mobile-apps">Get an app quote <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                </div>
+            </article>
+            <article class="service">
+                <div class="ws-screen" aria-hidden="true">
+                    <div class="ws-bar"><i></i><i></i><i></i></div>
+                    <div class="ws-view v-chat"><div class="v-chat-head"><span><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span><b>Your assistant</b></div><div class="v-chat-log"><p class="me">Can I move my appointment to Friday?</p><p>Yes. Friday has 11:00 and 3:30 open. Which suits you?</p><p class="me">3:30 please</p><p>Done. You are booked for Friday at 3:30.</p></div><div class="v-chat-in"><span>Type a message</span><span class="ws-pill">Send</span></div></div>
+                </div>
+                <h3>AI Chatbot</h3>
+                <p>Answers everyday questions from your own content, and hands over when a person is needed.</p>
+                <ul><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Trained on your approved content</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Website, app and WhatsApp</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Bookings, order status and leads</li></ul>
+                <a class="more" href="#enquiry" data-service="ai-chatbot">Get a chatbot quote <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </article>
+            <article class="service">
+                <div class="ws-screen" aria-hidden="true">
+                    <div class="ws-view v-avatar"><svg viewBox="0 0 320 300"><path d="M62 300c4-58 42-84 98-84s94 26 98 84z" fill="#6e2be3"/><path d="M132 190h56v34c0 16-12 28-28 28s-28-12-28-28z" fill="#b9744f"/><path d="M128 218l32 34 32-34 16 8-30 46-18-18-18 18-30-46z" fill="#fff"/><path d="M98 132c-4-60 26-92 64-92s66 32 60 92c-2 26-6 46-12 60h-100c-6-14-10-34-12-60z" fill="#1b1b33"/><ellipse cx="160" cy="138" rx="46" ry="58" fill="#cf8a62"/><path d="M112 128c4-34 24-50 52-50 24 0 42 16 44 48-30 0-52-10-64-30-6 18-16 28-32 32z" fill="#1b1b33"/><circle cx="142" cy="140" r="4.5" fill="#1b1b33"/><circle cx="178" cy="140" r="4.5" fill="#1b1b33"/><path d="M134 128q8-5 16 0M170 128q8-5 16 0" fill="none" stroke="#1b1b33" stroke-width="3" stroke-linecap="round"/><path d="M144 166q16 14 32 0z" fill="#fff" stroke="#8c3f35" stroke-width="3" stroke-linejoin="round"/></svg><div class="v-langs"><span class="on">English</span><span>Hindi</span><span>Arabic</span></div><p>Welcome. Let me show you how it works.</p></div>
+                </div>
+                <h3>AI Avatar</h3>
+                <p>A digital presenter for product videos, training and website welcomes.</p>
+                <ul><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Look and voice matched to your brand</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Several languages from one script</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>New videos without another shoot</li></ul>
+                <a class="more" href="#enquiry" data-service="ai-avatar">Get an avatar quote <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </article>
         </div>
     </div>
 </section>
@@ -576,7 +700,10 @@ footer a:hover { text-decoration: underline; }
         'website': ['Get a website that brings in enquiries', 'A fast, clear website designed for your brand, with pages you can update yourself.'],
         'application-portal': ['Move forms and approvals into one portal', 'Give customers, partners and staff one secure place to apply, submit and track.'],
         'ecommerce-store': ['Launch an online store you own', 'Sell under your own brand, with payments, orders and delivery connected.'],
-        'media-portal': ['Build a media portal your editors will enjoy', 'Publish articles, video and podcasts from one place, on pages readers find easy to browse.']
+        'media-portal': ['Build a media portal your editors will enjoy', 'Publish articles, video and podcasts from one place, on pages readers find easy to browse.'],
+        'mobile-apps': ['Put your business in your customers\' pockets', 'Android and iPhone apps designed around the tasks your customers and teams do most.'],
+        'ai-chatbot': ['Answer customers even when your team is offline', 'An AI chatbot that replies from your own content, takes bookings and brings in your team when needed.'],
+        'ai-avatar': ['Give your brand a face that can speak to everyone', 'An AI avatar that presents your products, training and welcomes in the languages your audience speaks.']
     };
 
     // Match the page to the ad: ?service=ecommerce-store
