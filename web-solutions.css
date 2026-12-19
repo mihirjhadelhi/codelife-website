@@ -1,37 +1,140 @@
 /* Landing page: websites, application portals, e-commerce and media portals */
 
-/* ---------- Hero ---------- */
-.ws-hero {
+/* ---------- Hero banner ---------- */
+.ws-banner {
     margin-top: var(--header-h);
-    padding: 72px 0 64px;
+    background: #030a2c;
+}
+
+/* Keep the whole banner, including its button, within the first screen */
+.ws-banner-frame {
+    position: relative;
+    max-width: max(1000px, min(1760px, calc((100vh - var(--header-h)) * 2)));
+    margin: 0 auto;
+}
+
+.ws-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Blend the picture's sides into the background on wide screens */
+.ws-banner-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, #030a2c, transparent 4%, transparent 98.4%, #030a2c);
+}
+
+.ws-spots a {
+    position: absolute;
+    top: 53.4%;
+    z-index: 1;
+    width: 14.4%;
+    height: 24.7%;
+    border-radius: 18% / 21%;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ws-spots a:hover {
+    background: rgba(255, 255, 255, 0.09);
+    box-shadow: 0 0 26px rgba(120, 130, 255, 0.55);
+}
+
+.ws-spots .ws-spot-cta {
+    top: 82.6%;
+    left: 30.8%;
+    width: 38.4%;
+    height: 10.5%;
+    border-radius: 999px;
+}
+
+.ws-spots .ws-spot-cta:hover {
+    background: rgba(255, 255, 255, 0.16);
+    box-shadow: 0 0 28px rgba(255, 208, 0, 0.5);
+}
+
+.ws-spots a:focus-visible,
+.ws-banner-btn:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+@media (max-width: 860px) {
+    .ws-banner-frame { max-width: none; }
+    .ws-banner-frame::after,
+    .ws-spots { display: none; }
+
+    .ws-banner picture {
+        position: relative;
+        display: block;
+    }
+
+    .ws-banner picture::after {
+        content: '';
+        position: absolute;
+        inset: auto 0 0;
+        height: 34%;
+        background: linear-gradient(transparent, #030a2c);
+    }
+
+    .ws-banner-copy {
+        position: relative;
+        padding: 8px 22px 44px;
+        color: #e3e9ff;
+    }
+
+    .ws-banner-copy h1 {
+        font-size: clamp(2rem, 8.6vw, 3.2rem);
+        line-height: 1.1;
+        letter-spacing: -0.035em;
+        color: var(--white);
+    }
+
+    .ws-banner-copy h1 span { color: #b79bff; }
+
+    .ws-banner-copy p {
+        margin: 14px 0 24px;
+        font-size: 1.05rem;
+    }
+}
+
+/* On larger screens the picture shows this text; keep it for screen readers and search */
+@media (min-width: 861px) {
+    .ws-banner-copy {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .ws-banner-btn { display: none !important; }
+}
+
+.ws-banner-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 26px;
+    border-radius: 999px;
+    background: #ffd000;
+    color: #0a0f24;
+    font-weight: 700;
+}
+
+/* ---------- Solution tiles ---------- */
+.ws-hero {
+    padding: 56px 0;
     background: linear-gradient(110deg, #f1f4ff, #fff 48%, #f1f8ff);
-}
-
-.ws-hero-copy {
-    max-width: 800px;
-}
-
-.ws-hero h1 {
-    font-size: clamp(2.1rem, 4.6vw, 3.5rem);
-    line-height: 1.1;
-    letter-spacing: -0.045em;
-    color: var(--navy);
-    text-wrap: balance;
-}
-
-.ws-hero-copy p {
-    max-width: 620px;
-    margin: 20px 0 28px;
-    font-size: 1.08rem;
-    line-height: 1.7;
-    color: var(--body);
 }
 
 .ws-picker {
     display: grid;
     grid-template-columns: repeat(12, 1fr);
     gap: 16px;
-    margin-top: 52px;
     list-style: none;
 }
 
@@ -504,8 +607,8 @@
 }
 
 @media (max-width: 640px) {
-    .ws-hero { padding: 44px 0 48px; }
-    .ws-picker { grid-template-columns: 1fr; gap: 12px; margin-top: 40px; }
+    .ws-hero { padding: 40px 0; }
+    .ws-picker { grid-template-columns: 1fr; gap: 12px; }
     .ws-view { height: 290px; }
     .ws-screen { font-size: 0.7rem; }
     .v-app { grid-template-columns: 88px 1fr; }

@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css?v=20261219">
-    <link rel="stylesheet" href="web-solutions.css?v=20261217b">
+    <link rel="stylesheet" href="web-solutions.css?v=20261219">
 </head>
 <body>
     <!-- Icon sprite -->
@@ -99,14 +99,33 @@
     </header>
 
     <main>
-        <!-- Hero -->
+        <!-- Hero banner. Text and buttons are part of the picture, so links sit over them;
+             phones get a cropped picture with real text instead. -->
+        <div class="ws-banner">
+            <div class="ws-banner-frame">
+                <picture>
+                    <source media="(max-width: 860px)" srcset="images/solutions-banner-mobile.webp" width="626" height="424">
+                    <img src="images/solutions-banner.webp" width="1600" height="800" alt="" fetchpriority="high">
+                </picture>
+                <div class="ws-banner-copy">
+                    <h1>Turn Your Ideas Into Powerful <span>Digital Solutions</span></h1>
+                    <p>Websites, Portals, Apps, E-commerce &amp; AI Solutions built around your business.</p>
+                    <a class="ws-banner-btn" href="#contact" data-subject="Website or portal consultation">Book Your Free Consultation <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                </div>
+                <div class="ws-spots">
+                    <a href="#website" aria-label="Website" style="left:10.3%"></a>
+                    <a href="#application-portal" aria-label="Portal" style="left:26.5%"></a>
+                    <a href="#ecommerce-store" aria-label="E-commerce" style="left:42.8%"></a>
+                    <a href="#mobile-apps" aria-label="Mobile App" style="left:59.1%"></a>
+                    <a href="#ai-chatbot" aria-label="AI Solutions" style="left:75.3%"></a>
+                    <a class="ws-spot-cta" href="#contact" data-subject="Website or portal consultation" aria-label="Book Your Free Consultation"></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- All solutions -->
         <div class="ws-hero">
             <div class="container">
-                <div class="ws-hero-copy">
-                    <h1>Websites, portals, apps and AI assistants, <span class="gradient-text">built around your business</span></h1>
-                    <p>Whether you need to be found, serve customers online, sell products or publish every day, we design it, build it and help you run it.</p>
-                    <a class="btn btn-primary" href="#contact" data-subject="Website or portal consultation">Book Your Free Consultation <svg class="icon arrow"><use href="#i-arrow"/></svg></a>
-                </div>
                 <ul class="ws-picker" aria-label="What we build">
                     <li><a href="#website"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><strong>Website</strong><span>Present your business and win enquiries</span></a></li>
                     <li><a href="#application-portal"><svg class="icon" aria-hidden="true"><use href="#i-layout"/></svg><strong>Application Portal</strong><span>Let people sign in, apply and track</span></a></li>
